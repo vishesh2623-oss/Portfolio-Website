@@ -65,6 +65,26 @@ export const myProjects = [
   },
   {
     id: 14,
+    title: "Jet Engine",
+    description: "Designed functional CAD jet engine.",
+    subDescription: [
+      "Includes compressor, combustor, turbine components",
+      "Separate parts mated inside assembly",
+      "Modeled in SolidWorks environment.",
+    ],
+    href: "https://sketchfab.com/3d-models/jet-engine-assembly-3e0628f1f17547a9924544b724780ef8",
+    logo: "/assets/logos/soildworks.png",
+    image: "/assets/projects/jet.jpeg",
+    tags: [
+      {
+        id: 1,
+        name: "SolidWorks",
+        path: "/assets/logos/soildworks.png",
+      }
+    ],
+  },
+  {
+    id: 15,
     title: "Helicopter Rotor Mechanism",
     description: "Designed functional CAD helicopter rotor mechanism.",
     subDescription: [
@@ -97,6 +117,46 @@ export const myProjects = [
     href: "https://sketchfab.com/models/fbd95c7cf51b488db89ce65d18d4b11f/embed",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/projects/engine.png",
+    tags: [
+      {
+        id: 1,
+        name: "SolidWorks",
+        path: "/assets/logos/soildworks.png",
+      }
+    ],
+  },
+  {
+    id: 16,
+    title: "Car Suspension",
+    description: "Designed functional CAD car suspension system.",
+    subDescription: [
+      "Features coil spring and damper",
+      "Includes wishbone arms and hub",
+      "Mated inside SolidWorks CAD assembly",
+    ],
+    href: "https://sketchfab.com/3d-models/suspension-assembly-9fef8b47b5094027a5e1de5491ffc3df",
+    logo: "/assets/logos/soildworks.png",
+    image: "/assets/projects/suspension.png",
+    tags: [
+      {
+        id: 1,
+        name: "SolidWorks",
+        path: "/assets/logos/soildworks.png",
+      }
+    ],
+  },
+  {
+    id: 17,
+    title: "Knuckle Joint",
+    description: "Designed functional CAD knuckle joint for automotive applications.",
+    subDescription: [
+      "Features robust construction for high-stress applications.",
+      "Includes precise tolerances for smooth operation.",
+      "Mated inside SolidWorks CAD assembly.",
+    ],
+    href: "https://sketchfab.com/3d-models/knuckle-joint-assembly-422c30480f75466f99484991010c33f3",
+    logo: "/assets/logos/soildworks.png",
+    image: "/assets/projects/knuckle.png",
     tags: [
       {
         id: 1,
