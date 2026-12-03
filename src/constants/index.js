@@ -74,7 +74,7 @@ export const myProjects = [
     ],
     href: "https://sketchfab.com/3d-models/jet-engine-assembly-3e0628f1f17547a9924544b724780ef8",
     logo: "/assets/logos/soildworks.png",
-    image: "/assets/projects/jet.jpeg",
+    image: "/assets/logos/jet.jpeg",
     tags: [
       {
         id: 1,
@@ -136,7 +136,7 @@ export const myProjects = [
     ],
     href: "https://sketchfab.com/3d-models/suspension-assembly-9fef8b47b5094027a5e1de5491ffc3df",
     logo: "/assets/logos/soildworks.png",
-    image: "/assets/projects/suspension.png",
+    image: "/assets/logos/suspension.png",
     tags: [
       {
         id: 1,
@@ -156,7 +156,7 @@ export const myProjects = [
     ],
     href: "https://sketchfab.com/3d-models/knuckle-joint-assembly-422c30480f75466f99484991010c33f3",
     logo: "/assets/logos/soildworks.png",
-    image: "/assets/projects/knuckle.png",
+    image: "/assets/logos/knuckle.png",
     tags: [
       {
         id: 1,
