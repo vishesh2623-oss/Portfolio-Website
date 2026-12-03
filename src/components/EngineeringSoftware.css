@@ -1,0 +1,177 @@
+.engineering-software {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  min-height: 24rem;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.engineering-software__copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.engineering-software__heading {
+  margin: 0;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+}
+
+.engineering-software__description {
+  max-width: 39rem;
+  margin-top: 0.65rem;
+  color: #d1d5db;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.engineering-software__orbit-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 15rem;
+  flex: 1 1 auto;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.engineering-software__paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.engineering-software__paths ellipse {
+  fill: none;
+  stroke: rgba(190, 197, 255, 0.17);
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.engineering-software__traveler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  place-items: center;
+  offset-anchor: center;
+  offset-rotate: 0deg;
+  animation-name: engineering-software-orbit;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  -webkit-tap-highlight-color: transparent;
+  will-change: offset-distance;
+}
+
+.engineering-software__logo {
+  display: grid;
+  width: 2.85rem;
+  height: 2.85rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.85rem;
+  background: rgba(246, 247, 252, 0.96);
+  box-shadow:
+    0 8px 18px rgba(2, 4, 12, 0.35),
+    0 0 18px rgba(201, 202, 255, 0.1);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.engineering-software__logo img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+}
+
+.engineering-software__traveler:hover .engineering-software__logo {
+  transform: scale(1.12);
+  box-shadow:
+    0 10px 24px rgba(2, 4, 12, 0.48),
+    0 0 22px rgba(201, 202, 255, 0.22);
+}
+
+@keyframes engineering-software-orbit {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .engineering-software {
+    min-height: 0;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+
+  .engineering-software__copy {
+    width: 45%;
+    padding-top: 0.5rem;
+  }
+
+  .engineering-software__heading {
+    font-size: 1.65rem;
+  }
+
+  .engineering-software__orbit-stage {
+    width: 55%;
+    min-height: 0;
+    flex: 1 1 55%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .engineering-software__heading {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .engineering-software {
+    gap: 1.5rem;
+  }
+
+  .engineering-software__orbit-stage {
+    min-height: 15rem;
+  }
+
+  .engineering-software__traveler {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .engineering-software__logo {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engineering-software__traveler {
+    animation: none;
+    will-change: auto;
+  }
+
+  .engineering-software__logo {
+    transition: none;
+  }
+}
