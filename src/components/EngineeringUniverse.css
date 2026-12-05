@@ -4,7 +4,7 @@
   overflow: hidden;
   isolation: isolate;
   border-radius: inherit;
-  background: #07090c;
+  background: transparent;
 }
 
 .time-zone__copy {
@@ -19,6 +19,9 @@
 .time-zone__heading {
   margin: 0 0 0.75rem;
   color: #f5f5f5;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .time-zone__description {

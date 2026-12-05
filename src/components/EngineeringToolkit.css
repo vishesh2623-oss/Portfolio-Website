@@ -6,10 +6,9 @@
 }
 
 .grid-2:has(.engineering-toolkit) {
-  aspect-ratio: 1.56 / 1;
-  height: auto;
-  min-height: 0;
-  align-self: start;
+  min-height: 18rem;
+  height: 100%;
+  align-self: stretch;
 }
 
 .engineering-toolkit__heading {
@@ -211,11 +210,27 @@
   }
 }
 
+@media (min-width: 1024px) {
+  /* Keep the widest capsules inside the card once the desktop grid gets
+     narrow (1024–1360px) without changing the composition on large screens. */
+  .engineering-toolkit__pill:nth-child(3) {
+    --pill-width: min(var(--desktop-width), 29.5%);
+  }
+  .engineering-toolkit__pill:nth-child(4) {
+    --pill-width: min(var(--desktop-width), 38%);
+  }
+  .engineering-toolkit__pill:nth-child(6) {
+    --pill-width: min(var(--desktop-width), 43%);
+  }
+  .engineering-toolkit__pill:nth-child(9) {
+    --pill-width: min(var(--desktop-width), 26%);
+  }
+}
+
 @media (min-width: 640px) and (max-width: 1023px) {
   .grid-2:has(.engineering-toolkit) {
-    aspect-ratio: auto;
-    height: 40rem;
-    min-height: 40rem;
+    height: 32rem;
+    min-height: 32rem;
     align-self: start;
   }
 

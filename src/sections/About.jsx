@@ -2,6 +2,7 @@ import Reveal from "../components/Reveal";
 import EngineeringUniverse from "../components/EngineeringUniverse";
 import EngineeringSoftware from "../components/EngineeringSoftware";
 import EngineeringToolkit from "../components/EngineeringToolkit";
+import CopyEmailButton from "../components/CopyEmailButton";
 
 const About = () => {
 
@@ -9,8 +10,9 @@ const About = () => {
     <section className="c-space section-spacing" id="about">
       <Reveal as="h2" className="text-heading">About Me</Reveal>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-14 md:gap-x-5 md:auto-rows-[minmax(18rem,auto)] mt-12">
-        <Reveal className="flex items-start grid-default-color grid-1 relative overflow-hidden bg-black/80 rounded-2xl" whileHover={{ y: -4 }}>
+      <div className="grid grid-cols-1 gap-4 mt-12 md:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(18rem,auto)]">
+        <Reveal className="about-card flex items-end grid-1 relative overflow-hidden rounded-2xl" whileHover={{ y: -4 }}>
+          <div className="about-card__blueprint" aria-hidden="true" />
           <div className="z-10 w-full p-2 sm:p-4">
             <p className="headtext text-center text-2xl font-semibold md:text-3xl">
               Hi, I&apos;m Vishesh R S
@@ -59,14 +61,24 @@ const About = () => {
           <EngineeringToolkit />
         </Reveal>
 
-        {/* Grid 3: Engineering Universe (3D gearbox) */}
-        <Reveal className="grid-3 relative min-h-[22rem] overflow-hidden rounded-2xl bg-[#07090c] md:min-h-0" delay={0.16} whileHover={{ y: -4 }}>
+        {/* Grid 3: Time Zone — rotating dotted Earth */}
+        <Reveal className="grid-black-color grid-3 relative overflow-hidden rounded-2xl" delay={0.16} whileHover={{ y: -4 }}>
           <EngineeringUniverse />
         </Reveal>
 
-        {/* Grid 5: Engineering Software & Tools — full-width orbital showcase */}
+        {/* Grid 4: Project Contact */}
+        <Reveal className="grid-special-color grid-4" delay={0.08} whileHover={{ y: -4 }}>
+          <div className="flex size-full flex-col items-center justify-center gap-5 text-center">
+            <p className="headtext max-w-[22rem] text-2xl leading-snug font-semibold text-white md:text-[1.7rem]">
+              Do you want to start a project together?
+            </p>
+            <CopyEmailButton />
+          </div>
+        </Reveal>
+
+        {/* Grid 5: Engineering Software & Tools — orbital showcase */}
         <Reveal
-          className="grid-5 relative flex flex-col overflow-hidden rounded-2xl bg-gradient-to-b from-storm to-indigo p-4 sm:p-5 md:flex-row md:items-stretch md:gap-6 lg:p-6"
+          className="grid-5 relative flex flex-col overflow-hidden rounded-2xl bg-gradient-to-b from-storm to-indigo p-4 sm:p-5 lg:p-6"
           delay={0.16}
           whileHover={{ y: -4 }}
         >

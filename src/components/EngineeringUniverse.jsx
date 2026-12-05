@@ -91,7 +91,7 @@ function DottedEarth() {
 const EngineeringUniverse = () => (
   <div className="time-zone">
     <div className="time-zone__copy">
-      <h2 className="headtext time-zone__heading">TIME ZONE</h2>
+      <h2 className="headtext time-zone__heading">Time Zone</h2>
       <p className="subtext time-zone__description">
         I am based in India and I am highly open to remote design work,
         internships, and collaborative engineering projects worldwide.

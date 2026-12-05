@@ -101,7 +101,7 @@ html {
 }
 
 .headtext {
-  @apply mt-2 mb-2 text-xl;
+  @apply mt-2 mb-2;
 }
 
 .subtext {
@@ -125,22 +125,115 @@ html {
   @apply relative px-1 py-4 text-sm text-center rounded-full font-extralight bg-primary w-[12rem] cursor-pointer overflow-hidden;
 }
 
-/* About Section */
+/* About Section
+   Desktop bento (lg+): 6 columns / 3 rows
+   row 1-2: About (3 cols, 2 rows) | Toolkit (3 cols) / Time Zone (3 cols)
+   row 3:   Contact (2 cols)        | Software (4 cols) */
 .grid-1 {
-  @apply row-span-1 md:row-span-2 md:col-span-7 min-h-[40rem] md:min-h-[42rem] relative overflow-hidden hover:-translate-y-1 duration-200;
+  @apply row-span-1 relative overflow-hidden hover:-translate-y-1 duration-200;
 }
 .grid-2 {
-  @apply row-span-1 md:col-span-7 h-[27rem] sm:h-[28rem] md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
+  @apply row-span-1 relative overflow-hidden hover:-translate-y-1 duration-200;
 }
 .grid-3 {
-  @apply row-span-1 md:col-span-7 h-[15rem] md:h-full relative overflow-hidden hover:-translate-y-1 duration-200;
+  @apply row-span-1 min-h-[22rem] relative overflow-hidden hover:-translate-y-1 duration-200;
 }
-/* Grid 4 removed: "Engineering the Possible" tile was retired.
-   Engineering Software & Tools is now the single full-width showcase
-   spanning all 14 columns on md+. Mobile: min-height (not fixed) so the
-   header, orbit stage and readout can each grow naturally. */
+.grid-4 {
+  @apply row-span-1 min-h-[15rem] relative overflow-hidden hover:-translate-y-1 duration-200;
+}
 .grid-5 {
-  @apply row-span-1 min-h-[26rem] sm:min-h-[28rem] md:col-span-14 md:h-[30rem] md:min-h-0 lg:h-[32rem] relative overflow-hidden hover:-translate-y-1 duration-200;
+  @apply row-span-1 min-h-[26rem] relative overflow-hidden hover:-translate-y-1 duration-200;
+}
+
+/* Tablet (2 columns): About gets the full row, then the four remaining
+   cards sit two-by-two while keeping the same reading order. */
+@media (min-width: 768px) {
+  .grid-1 {
+    grid-column: span 2;
+  }
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-5 {
+    grid-column: span 1;
+  }
+  .grid-3 {
+    min-height: 22rem;
+  }
+  .grid-5 {
+    min-height: 26rem;
+  }
+}
+
+/* Desktop: the exact IMAGE 1 bento arrangement. */
+@media (min-width: 1024px) {
+  .grid-1 {
+    grid-row: span 2;
+    grid-column: span 3;
+  }
+  .grid-2,
+  .grid-3 {
+    grid-column: span 3;
+  }
+  .grid-3 {
+    min-height: 0;
+  }
+  .grid-4 {
+    grid-column: span 2;
+    min-height: 0;
+  }
+  .grid-5 {
+    grid-column: span 4;
+    min-height: 0;
+  }
+}
+
+/* About card: dark navy/purple blueprint panel */
+.about-card {
+  background:
+    radial-gradient(circle at 78% 14%, rgba(122, 87, 219, 0.2), transparent 46%),
+    radial-gradient(circle at 18% 86%, rgba(92, 51, 204, 0.12), transparent 52%),
+    linear-gradient(180deg, #1c1e34 0%, #191a2e 52%, #1d1d36 100%);
+}
+
+.about-card__blueprint {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(168, 178, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 178, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(168, 178, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 178, 255, 0.08) 1px, transparent 1px);
+  background-size:
+    28px 28px,
+    28px 28px,
+    140px 140px,
+    140px 140px;
+  mask-image: radial-gradient(ellipse at 72% 34%, #000 12%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 72% 34%, #000 12%, transparent 80%);
+  pointer-events: none;
+}
+
+.about-card__blueprint::before,
+.about-card__blueprint::after {
+  position: absolute;
+  border: 1px solid rgba(168, 178, 255, 0.14);
+  border-radius: 9999px;
+  content: "";
+}
+
+.about-card__blueprint::before {
+  top: 9%;
+  right: -8%;
+  width: 46%;
+  aspect-ratio: 1;
+}
+
+.about-card__blueprint::after {
+  top: 17%;
+  right: -1%;
+  width: 32%;
+  aspect-ratio: 1;
 }
 
 .grid-default-color {
@@ -148,7 +241,8 @@ html {
 }
 
 .grid-special-color {
-  @apply p-6 bg-gradient-to-b from-[#101827] via-[#0b1220] to-[#070b12] shadow-[inset_0_0_60px_rgba(56,189,248,0.08)] rounded-2xl;
+  @apply p-6 bg-gradient-to-b from-royal to-lavender rounded-2xl;
+  box-shadow: inset 0 0 70px rgba(255, 255, 255, 0.06);
 }
 .grid-black-color {
   @apply p-6 bg-gradient-to-tl from-[#3A3A3A] via-[#242424] to-[#3A3A3A] rounded-2xl;
