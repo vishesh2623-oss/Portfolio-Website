@@ -16,7 +16,7 @@ const ReviewCard = ({ img, name, username, body }) => {
     >
       <div className="flex flex-row items-center gap-2">
         <img
-          className="rounded-full bg-white/10"
+          className="h-8 w-8 shrink-0 rounded-full bg-white/10 object-contain"
           width="32"
           height="32"
           alt=""
@@ -40,13 +40,13 @@ export default function Testimonial() {
       <Reveal as="h2" className="text-heading">Hear From My Clients</Reveal>
       <div className="relative flex flex-col items-center justify-center w-full mt-12 overflow-hidden">
         <Marquee pauseOnHover className="[--duration:20s]">
-          {firstRow.map((review) => (
-            <ReviewCard key={review.username} {...review} />
+          {firstRow.map((review, index) => (
+            <ReviewCard key={`${review.name}-${index}`} {...review} />
           ))}
         </Marquee>
         <Marquee reverse pauseOnHover className="[--duration:20s]">
-          {secondRow.map((review) => (
-            <ReviewCard key={review.username} {...review} />
+          {secondRow.map((review, index) => (
+            <ReviewCard key={`${review.name}-${index}`} {...review} />
           ))}
         </Marquee>
         <div className="absolute inset-y-0 left-0 w-1/4 pointer-events-none bg-gradient-to-r from-primary"></div>

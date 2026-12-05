@@ -110,6 +110,14 @@ const Footer = () => {
           >
             Privacy Policy
           </a>
+          <span>|</span>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
+            className="hover:text-white transition-colors duration-300 cursor-pointer"
+          >
+            Cookie Settings
+          </button>
         </Reveal>
 
         {/* Larger, Animated Social Buttons */}

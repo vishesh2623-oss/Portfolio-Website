@@ -414,6 +414,18 @@ export const reviews = [
     body: "The engine assembly model shows great proficiency with parametric constraints and interference checks. Brilliant execution.",
     img: "https://robohash.org/cad_expert",
   },
+  {
+    name: "SOLIDWORKS",
+    username: "@solidworks",
+    body: "Incredible attention to detail here! Thanks for showing us! 🔍✨",
+    img: "/assets/logos/soildworkslogo.svg",
+  },
+  {
+    name: "Dhiyaneshwaran Jagannathan",
+    username: "Assistant Professor @ SKCET",
+    body: "Excellent work, Vishesh and Mathesh! Keep learning, innovating, and building more amazing projects👍",
+    img: "https://robohash.org/dhiyaneshwaran_jagannathan",
+  },
 ];
 
 export const navLinks = [

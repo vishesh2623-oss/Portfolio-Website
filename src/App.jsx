@@ -9,6 +9,7 @@ import Testimonial from "./sections/Testimonial";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import VisitorCounter from "./sections/VisitorCounter";
+import CookieConsent from "./components/CookieConsent";
 import { myProjects } from "./constants";
 
 const getProjectFromLocation = () => {
@@ -97,6 +98,7 @@ const App = () => {
 
       <VisitorCounter />
       <Footer />
+      <CookieConsent />
     </div>
   );
 };

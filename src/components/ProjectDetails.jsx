@@ -1,6 +1,10 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import {
+  COOKIE_CONSENT_STORAGE_KEY,
+  readCookieConsent,
+} from "../lib/cookieConsent";
 
 const isSketchfabUrl = (value) => {
   if (!value) return false;
@@ -42,8 +46,47 @@ const ProjectDetails = ({ project, onBack }) => {
   const modelId = getSketchfabModelId(cadHref, href);
   const sketchfabLink = [cadHref, href].find(isSketchfabUrl);
   const projectLink = href && !isSketchfabUrl(href) ? href : null;
-  const [viewerState, setViewerState] = useState(modelId ? "loading" : "fallback");
+  const [functionalConsent, setFunctionalConsent] = useState(
+    () => Boolean(readCookieConsent()?.functional)
+  );
+  const [viewerState, setViewerState] = useState(
+    modelId ? (functionalConsent ? "loading" : "blocked") : "fallback"
+  );
   const [reloadKey, setReloadKey] = useState(0);
+
+  useEffect(() => {
+    const updateFunctionalConsent = (event) => {
+      const allowed =
+        event.type === "storage"
+          ? Boolean(readCookieConsent()?.functional)
+          : Boolean(event.detail?.functional);
+
+      setFunctionalConsent(allowed);
+      setViewerState((current) => {
+        if (!modelId) return current;
+        if (!allowed) return "blocked";
+        return current === "blocked" ? "loading" : current;
+      });
+    };
+    const onStorage = (event) => {
+      if (
+        event.key === COOKIE_CONSENT_STORAGE_KEY ||
+        event.key === null
+      ) {
+        updateFunctionalConsent(event);
+      }
+    };
+
+    window.addEventListener("cookie-consent-changed", updateFunctionalConsent);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(
+        "cookie-consent-changed",
+        updateFunctionalConsent
+      );
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [modelId]);
 
   useEffect(() => {
     if (!modelId || viewerState !== "loading") return undefined;
@@ -85,7 +128,7 @@ const ProjectDetails = ({ project, onBack }) => {
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-400">
               Interactive model
             </p>
-            {modelId && viewerState !== "fallback" && image && (
+            {modelId && functionalConsent && viewerState !== "fallback" && image && (
               <button
                 type="button"
                 onClick={() => setViewerState("fallback")}
@@ -94,7 +137,7 @@ const ProjectDetails = ({ project, onBack }) => {
                 View project image
               </button>
             )}
-            {modelId && viewerState === "fallback" && (
+            {modelId && functionalConsent && viewerState === "fallback" && (
               <button
                 type="button"
                 onClick={retryModel}
@@ -106,7 +149,7 @@ const ProjectDetails = ({ project, onBack }) => {
           </div>
 
           <div className="relative aspect-[4/3] w-full bg-primary sm:aspect-video">
-            {modelId && viewerState !== "fallback" ? (
+            {modelId && functionalConsent && viewerState !== "fallback" ? (
               <>
                 <iframe
                   key={reloadKey}
@@ -136,17 +179,47 @@ const ProjectDetails = ({ project, onBack }) => {
                   alt={`${title.trim()} project preview`}
                   className="h-full w-full object-contain p-4 pb-12"
                 />
-                <p className="absolute inset-x-0 bottom-0 bg-primary/80 px-4 py-3 text-center text-sm text-neutral-400">
-                  {modelId
-                    ? "The interactive model is unavailable. Showing the project image instead."
-                    : "No 3D model is linked for this project. Showing the project image instead."}
-                </p>
+                <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-primary/80 px-4 py-3 text-center">
+                  <p className="text-sm text-neutral-400">
+                    {modelId
+                      ? functionalConsent
+                        ? "The interactive model is unavailable. Showing the project image instead."
+                        : "This model is hosted by Sketchfab. Enable Functional Cookies in Cookie Settings to load it."
+                      : "No 3D model is linked for this project. Showing the project image instead."}
+                  </p>
+                  {modelId && !functionalConsent && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        window.dispatchEvent(new Event("open-cookie-settings"))
+                      }
+                      className="text-sm font-medium text-aqua transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua/50"
+                    >
+                      Cookie Settings
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-neutral-400">
-                {modelId
-                  ? "The interactive model is unavailable."
-                  : "No 3D model or project image is available."}
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-sm text-neutral-400">
+                <p>
+                  {modelId
+                    ? functionalConsent
+                      ? "The interactive model is unavailable."
+                      : "This model is hosted by Sketchfab. Enable Functional Cookies in Cookie Settings to load it."
+                    : "No 3D model or project image is available."}
+                </p>
+                {modelId && !functionalConsent && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      window.dispatchEvent(new Event("open-cookie-settings"))
+                    }
+                    className="font-medium text-aqua transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua/50"
+                  >
+                    Cookie Settings
+                  </button>
+                )}
               </div>
             )}
           </div>
