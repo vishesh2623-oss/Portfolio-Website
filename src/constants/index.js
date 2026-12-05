@@ -375,7 +375,7 @@ export const mySocials = [
 
 export const experiences = [
   {
-    title: "Student Engineer — B.E. Mechanical Engineering ",
+    title: "Student Engineer — B.E. Mechanical Engineering",
     job: "Sri Krishna College of Engineering and Technology (SKCET)",
     date: "Aug 2025 - Present",
     contents: [
@@ -386,11 +386,11 @@ export const experiences = [
     ],
   },
   {
-    title: "CAD Designer ",
+    title: "CAD Designer",
     job: "Independent Projects",
     date: "2026 - Present",
     contents: [
-      "Modeled complex automotive assemblies and  a 4-cylinder engine ",
+      "Modeled complex automotive assemblies and a 4-cylinder engine.",
       "Deployed a live interactive web portfolio to showcase 3D mechanical models and technical capabilities.",
     ],
   },
