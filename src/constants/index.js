@@ -429,10 +429,12 @@ export const reviews = [
 ];
 
 export const navLinks = [
-  { id: 1, name: 'Home', href: '#home' },
-  { id: 2, name: 'About', href: '#about' },
-  { id: 3, name: 'Work', href: '#work' },
-  { id: 4, name: 'Contact', href: '#contact' },
+  { id: 1, name: "Home", href: "#home" },
+  { id: 2, name: "About", href: "#about" },
+  { id: 3, name: "Projects", href: "#projects" },
+  { id: 4, name: "Journey", href: "#work" },
+  { id: 5, name: "Credentials", href: "#credentials" },
+  { id: 6, name: "Contact", href: "#contact" },
 ];
 
 export const clientReviews = reviews; 

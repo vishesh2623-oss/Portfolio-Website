@@ -53,7 +53,10 @@ export const Timeline = ({ data }) => {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.55,
+              ease: "easeOut",
+            }}
           >
             <div className="sticky top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
               <div className="absolute -left-[15px] flex h-10 w-10 items-center justify-center rounded-full bg-midnight">

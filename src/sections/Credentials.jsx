@@ -431,7 +431,7 @@ const Credentials = () => {
   };
 
   return (
-    <section ref={certificateSectionRef} className="max-w-7xl mx-auto py-20" id="credentials">
+    <section ref={certificateSectionRef} className="max-w-7xl mx-auto py-20">
       <div className="mb-20">
         <Reveal
           as="h2"

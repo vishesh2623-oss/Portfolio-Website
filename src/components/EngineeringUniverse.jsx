@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import createGlobe from "cobe";
+import { useReducedMotion } from "motion/react";
 import "./EngineeringUniverse.css";
 
 const MARKERS = [
@@ -17,6 +18,7 @@ function DottedEarth() {
   const canvasRef = useRef(null);
   const widthRef = useRef(1);
   const pointerOffsetRef = useRef(0);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -50,7 +52,7 @@ function DottedEarth() {
       glowColor: [1, 1, 1],
       markers: MARKERS,
       onRender: (state) => {
-        phi += 0.0025;
+        if (!reducedMotion) phi += 0.0025;
         state.phi = phi + pointerOffsetRef.current;
         state.width = widthRef.current;
         state.height = widthRef.current;
@@ -62,9 +64,13 @@ function DottedEarth() {
       observer.disconnect();
       globe.destroy();
     };
-  }, []);
+  }, [reducedMotion]);
 
   const handlePointerMove = (event) => {
+    if (reducedMotion) {
+      pointerOffsetRef.current = 0;
+      return;
+    }
     if (event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
     const normalizedX = (event.clientX - bounds.left) / bounds.width - 0.5;

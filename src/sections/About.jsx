@@ -7,7 +7,7 @@ import CopyEmailButton from "../components/CopyEmailButton";
 const About = () => {
 
   return (
-    <section className="c-space section-spacing" id="about">
+    <section className="c-space section-spacing">
       <Reveal as="h2" className="text-heading">About Me</Reveal>
 
       <div className="grid grid-cols-1 gap-4 mt-12 md:grid-cols-2 lg:grid-cols-6 lg:auto-rows-[minmax(18rem,auto)]">
