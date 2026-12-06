@@ -1,15 +1,24 @@
 /* eslint-disable react/prop-types */
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
-const Project = ({ project, onSelect }) => {
+const Project = ({ project, onSelect, shouldReduceMotion }) => {
   const { title, description, image, tags = [] } = project;
-  const shouldReduceMotion = useReducedMotion();
 
   return (
     <motion.article
       className="project-card"
+      layout={!shouldReduceMotion}
+      initial={false}
+      exit={shouldReduceMotion ? undefined : { scale: 0.97, y: 6 }}
       whileHover={shouldReduceMotion ? undefined : { y: -5 }}
-      transition={{ duration: 0.22, ease: "easeOut" }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.22,
+        ease: "easeOut",
+        layout: {
+          duration: shouldReduceMotion ? 0 : 0.28,
+          ease: "easeOut",
+        },
+      }}
     >
       <button
         type="button"
