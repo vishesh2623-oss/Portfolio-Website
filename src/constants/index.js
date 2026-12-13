@@ -166,6 +166,26 @@ export const myProjects = [
     ],
   },
   {
+    id: 18,
+    title: "Flange Coupling",
+    description: "Designed functional CAD flange coupling for automotive applications.",
+    subDescription: [
+      "Features robust construction for high-stress applications.",
+      "Includes precise tolerances for smooth operation.",
+      "Mated inside SolidWorks CAD assembly.",
+    ],
+    href: "https://sketchfab.com/3d-models/flange-coupling-assembly-0d427074a72f47f5a5eb48bef87e830a",
+    logo: "/assets/logos/soildworks.png",
+    image: "/assets/projects/flange.png",
+    tags: [
+      {
+        id: 1,
+        name: "SolidWorks",
+        path: "/assets/logos/soildworks.png",
+      }
+    ],
+  },
+  {
     id: 5,
     title: "Francis Turbine Step Casing",
     description:

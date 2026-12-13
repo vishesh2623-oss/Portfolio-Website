@@ -60,6 +60,7 @@ const otherCertificates = [
   "/assets/projects/claude.jpg",
   "/assets/projects/drug-pledge.jpg",
   "/assets/projects/auton.jpg",
+  "/assets/projects/tobaccocert.jpg",
 ];
 
 const achievements = ["/assets/projects/psg.jpg", "/assets/projects/ideafest.png", "/assets/projects/janatics.jpg"];

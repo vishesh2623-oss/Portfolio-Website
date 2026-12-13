@@ -3,7 +3,6 @@ import emailjs from "@emailjs/browser";
 import Alert from "../components/Alert";
 import { Particles } from "../components/Particles";
 import Reveal from "../components/Reveal";
-import { mySocials } from "../constants";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -55,7 +54,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="relative flex items-center c-space section-spacing">
+    <section className="contact-section relative flex items-center c-space section-spacing">
       <Particles
         className="absolute inset-0 -z-50"
         quantity={100}
@@ -66,34 +65,11 @@ const Contact = () => {
       {showAlert && <Alert type={alertType} text={alertMessage} />}
       <div className="contact-layout">
         <Reveal className="contact-intro">
-          <p className="contact-intro__eyebrow">LET&apos;S BUILD SOMETHING</p>
           <h2 className="text-heading">Let&apos;s talk engineering.</h2>
           <p className="contact-intro__copy">
             Whether you&apos;re looking to collaborate on mechanical design, CAD
             modelling, or engineering projects, I&apos;d be glad to hear from you.
           </p>
-          <a className="contact-intro__email" href="mailto:vishesh2623@gmail.com">
-            vishesh2623@gmail.com <span aria-hidden="true">↗</span>
-          </a>
-          <div className="contact-intro__links">
-            {mySocials.map((social) => (
-              <a
-                key={social.name}
-                href={social.href}
-                target={social.name === "Email" ? undefined : "_blank"}
-                rel={social.name === "Email" ? undefined : "noreferrer"}
-              >
-                {social.name} <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
-          <a
-            className="contact-intro__resume"
-            href="/assets/projects/final_resume.pdf"
-            download="final_resume.pdf"
-          >
-            Download resume <span aria-hidden="true">↓</span>
-          </a>
         </Reveal>
 
         <div className="contact-form-card">

@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @theme {
   --color-primary: #030412;
@@ -201,6 +202,7 @@ html {
   overflow: hidden;
   padding: 7.5rem 1.5rem 5rem;
   isolation: isolate;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
 }
 
 .hero-section__content {
@@ -441,11 +443,12 @@ html {
   border-radius: 0 0 0.6rem;
 }
 
-.engineering-hero-visual canvas {
+.engineering-hero-visual img {
   position: absolute;
   inset: 0;
-  width: 100% !important;
-  height: 100% !important;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .engineering-hero-visual__readout {
@@ -562,11 +565,29 @@ html {
   line-height: 1.7;
 }
 
+.projects-section {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.projects-heading {
+  text-align: center;
+}
+
+.projects-heading .text-heading,
+.projects-model-heading .text-heading {
+  color: #57db96;
+}
+
+.projects-section .text-heading {
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: clamp(0.9rem, 2vw, 1.25rem);
+  margin-top: 1.75rem;
 }
 
 .projects-filter {
@@ -644,6 +665,8 @@ html {
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -713,6 +736,9 @@ html {
 }
 
 .project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 1.1rem 1.1rem 1.2rem;
 }
 
@@ -735,11 +761,13 @@ html {
   color: #f0f3f7;
   font-size: 1.08rem;
   font-weight: 600;
+  letter-spacing: -0.015em;
   line-height: 1.35;
 }
 
 .project-card__body p {
   display: -webkit-box;
+  flex: 1;
   min-height: 4.3rem;
   overflow: hidden;
   margin: 0.65rem 0 1rem;
@@ -754,6 +782,7 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  margin-top: auto;
   padding: 0;
   border: 0;
   background: transparent;
@@ -771,14 +800,20 @@ html {
 
 .projects-model-heading {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   gap: 1.5rem;
   margin-top: 4rem;
+  text-align: center;
+}
+
+.projects-model-heading > div {
+  width: 100%;
 }
 
 .projects-model-heading h2 {
   max-width: 42rem;
+  margin-inline: auto;
 }
 
 .projects-model-heading > span {
@@ -798,6 +833,14 @@ html {
   align-items: start;
   gap: clamp(2rem, 7vw, 6rem);
   margin: 0 auto;
+}
+
+.contact-section {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.contact-section .text-heading {
+  letter-spacing: -0.025em;
 }
 
 .contact-intro {
@@ -864,6 +907,8 @@ html {
 .field-label {
   display: block;
   color: #d7dce4;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
 }
 
 .field-input {
@@ -871,6 +916,8 @@ html {
   border-color: rgba(255, 255, 255, 0.12);
   background-color: rgba(255, 255, 255, 0.045);
   color: #f5f7fa;
+  font-family: inherit;
+  line-height: 1.5;
 }
 
 .field-input:focus {
