@@ -23,7 +23,7 @@ const Project = ({ project, onSelect, shouldReduceMotion }) => {
       <button
         type="button"
         className="project-card__preview"
-        onClick={onSelect}
+        onClick={(event) => onSelect(event.currentTarget)}
         aria-label={`View project details for ${title.trim()}`}
       >
         <img
@@ -44,7 +44,11 @@ const Project = ({ project, onSelect, shouldReduceMotion }) => {
         </div>
         <h3>{title.trim()}</h3>
         <p>{description}</p>
-        <button type="button" className="project-card__link" onClick={onSelect}>
+        <button
+          type="button"
+          className="project-card__link"
+          onClick={(event) => onSelect(event.currentTarget)}
+        >
           View project details <span aria-hidden="true">↗</span>
         </button>
       </div>

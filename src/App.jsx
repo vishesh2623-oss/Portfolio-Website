@@ -19,6 +19,7 @@ const getProjectFromLocation = () => {
 
 const App = () => {
   const [selectedProject, setSelectedProject] = useState(getProjectFromLocation);
+  const [projectTrigger, setProjectTrigger] = useState(null);
 
   useEffect(() => {
     const syncProjectFromLocation = () => {
@@ -34,7 +35,7 @@ const App = () => {
     return () => window.removeEventListener("popstate", syncProjectFromLocation);
   }, []);
 
-  const openProject = (project) => {
+  const openProject = (project, trigger) => {
     const url = new URL(window.location.href);
     url.searchParams.set("project", String(project.id));
     window.history.pushState(
@@ -42,7 +43,13 @@ const App = () => {
       "",
       `${url.pathname}${url.search}${url.hash}`
     );
+    setProjectTrigger(trigger);
     setSelectedProject(project);
+  };
+
+  const restoreProjectFocus = () => {
+    projectTrigger?.focus();
+    setProjectTrigger(null);
   };
 
   const backToProjects = () => {
@@ -78,6 +85,7 @@ const App = () => {
           selectedProject={selectedProject}
           onSelectProject={openProject}
           onBackToProjects={backToProjects}
+          onProjectModalExit={restoreProjectFocus}
         />
       </section>
 

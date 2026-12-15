@@ -5,12 +5,13 @@ import { myProjects } from "../constants";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { gsap, ScrollTrigger, useGSAP } from "../lib/gsap";
 import Reveal from "../components/Reveal";
-import ProjectDetails from "../components/ProjectDetails";
+import ProjectDetailsModal from "../components/ProjectDetailsModal";
 
 const Projects = ({
   selectedProject,
   onSelectProject,
   onBackToProjects,
+  onProjectModalExit,
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const projectsRef = useRef(null);
@@ -23,7 +24,7 @@ const Projects = ({
   );
 
   useGSAP((_, contextSafe) => {
-    if (shouldReduceMotion || selectedProject) return;
+    if (shouldReduceMotion) return;
 
     const cards = gsap.utils.toArray(
       ".project-card",
@@ -49,7 +50,7 @@ const Projects = ({
     });
   }, {
     scope: projectsRef,
-    dependencies: [selectedProject, shouldReduceMotion],
+    dependencies: [shouldReduceMotion],
     revertOnUpdate: true,
   });
 
@@ -62,52 +63,51 @@ const Projects = ({
         <h2 className="text-heading">Projects &amp; models</h2>
       </Reveal>
       <div className="bg-gradient-to-r from-transparent via-neutral-700 to-transparent mt-12 h-[1px] w-full" />
-      {selectedProject ? (
-        <ProjectDetails
-          key={selectedProject.id}
-          project={selectedProject}
-          onBack={onBackToProjects}
-        />
-      ) : (
+      {featuredProjects.length > 0 && (
+        <div className="project-grid">
+          <AnimatePresence mode="popLayout">
+            {featuredProjects.map((project) => (
+              <Project
+                key={project.id}
+                project={project}
+                onSelect={(trigger) => onSelectProject(project, trigger)}
+                shouldReduceMotion={shouldReduceMotion}
+              />
+            ))}
+          </AnimatePresence>
+        </div>
+      )}
+      {modelProjects.length > 0 && (
         <>
-          {featuredProjects.length > 0 && (
-            <div className="project-grid">
-              <AnimatePresence mode="popLayout">
-                {featuredProjects.map((project) => (
-                  <Project
-                    key={project.id}
-                    project={project}
-                    onSelect={() => onSelectProject(project)}
-                    shouldReduceMotion={shouldReduceMotion}
-                  />
-                ))}
-              </AnimatePresence>
+          <Reveal as="div" className="projects-model-heading">
+            <div>
+              <h2 className="text-heading">Engineering models</h2>
             </div>
-          )}
-          {modelProjects.length > 0 && (
-            <>
-              <Reveal as="div" className="projects-model-heading">
-                <div>
-                  <h2 className="text-heading">Engineering models</h2>
-                </div>
-              </Reveal>
-              <div className="bg-gradient-to-r from-transparent via-neutral-700 to-transparent mt-12 h-[1px] w-full" />
-              <div className="project-grid project-grid--models">
-                <AnimatePresence mode="popLayout">
-                  {modelProjects.map((project) => (
-                    <Project
-                      key={project.id}
-                      project={project}
-                      onSelect={() => onSelectProject(project)}
-                      shouldReduceMotion={shouldReduceMotion}
-                    />
-                  ))}
-                </AnimatePresence>
-              </div>
-            </>
-          )}
+          </Reveal>
+          <div className="bg-gradient-to-r from-transparent via-neutral-700 to-transparent mt-12 h-[1px] w-full" />
+          <div className="project-grid project-grid--models">
+            <AnimatePresence mode="popLayout">
+              {modelProjects.map((project) => (
+                <Project
+                  key={project.id}
+                  project={project}
+                  onSelect={(trigger) => onSelectProject(project, trigger)}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
+              ))}
+            </AnimatePresence>
+          </div>
         </>
       )}
+      <AnimatePresence onExitComplete={onProjectModalExit}>
+        {selectedProject && (
+          <ProjectDetailsModal
+            key={selectedProject.id}
+            project={selectedProject}
+            onClose={onBackToProjects}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };
