@@ -2,7 +2,10 @@
 import { motion } from "motion/react";
 
 const Project = ({ project, onSelect, shouldReduceMotion }) => {
-  const { title, description, image, tags = [] } = project;
+  const { title, description, image, tags = [], projectHref, href } = project;
+  const liveProjectHref =
+    projectHref ||
+    (!href?.includes("sketchfab.com") ? href : null);
 
   return (
     <motion.article
@@ -44,13 +47,25 @@ const Project = ({ project, onSelect, shouldReduceMotion }) => {
         </div>
         <h3>{title.trim()}</h3>
         <p>{description}</p>
-        <button
-          type="button"
-          className="project-card__link"
-          onClick={(event) => onSelect(event.currentTarget)}
-        >
-          View project details <span aria-hidden="true">↗</span>
-        </button>
+        <div className="project-card__actions">
+          <button
+            type="button"
+            className="project-card__link"
+            onClick={(event) => onSelect(event.currentTarget)}
+          >
+            View project details <span aria-hidden="true">↗</span>
+          </button>
+          {liveProjectHref && (
+            <a
+              className="project-card__view-project"
+              href={liveProjectHref}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View Project <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
       </div>
     </motion.article>
   );

@@ -34,6 +34,7 @@ const ProjectDetailsModal = ({ project, onClose }) => {
     image,
     tags = [],
     logo,
+    projectHref,
     href,
     cadHref,
   } = project;
@@ -48,10 +49,12 @@ const ProjectDetailsModal = ({ project, onClose }) => {
   const logoTags = technologies.filter((tag) => tag.path);
   const fallbackLogo = logo && logoTags.length === 0;
   const actions = [
-    href && {
-      href,
-      label: isExternalModelUrl(href) ? "View 3D CAD" : "View Project",
+    projectHref && {
+      href: projectHref,
+      label: "View Project",
     },
+    href && isExternalModelUrl(href) && { href, label: "View 3D CAD" },
+    href && !isExternalModelUrl(href) && !projectHref && { href, label: "View Project" },
     cadHref && cadHref !== href && { href: cadHref, label: "View 3D CAD" },
   ].filter(Boolean);
 

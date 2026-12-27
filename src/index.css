@@ -752,6 +752,30 @@ html {
   color: #5edbd3;
 }
 
+.project-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.project-card__view-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #7de6a8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.project-card__view-project:hover,
+.project-card__view-project:focus-visible {
+  color: #b4ffd0;
+}
+
 .project-modal__backdrop {
   position: fixed;
   z-index: 110;
