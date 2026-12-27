@@ -52,16 +52,12 @@ const Home = () => {
         >
           <div className="engineering-hero-visual">
             <img
-              src="/assets/projects/imgascii.png"
+              src="/assets/projects/imgascii-transparent.png"
               alt="ASCII art illustration"
             />
           </div>
         </motion.div>
       </div>
-      <a className="hero-scroll-cue" href="#about">
-        <span>Scroll to explore</span>
-        <span className="hero-scroll-cue__line" aria-hidden="true" />
-      </a>
     </div>
   );
 };

@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { gsap, ScrollTrigger, useGSAP } from "../lib/gsap";
 import Reveal from "../components/Reveal";
@@ -8,40 +9,46 @@ import StatsStrip from "../components/StatsStrip";
 const certificateFolders = [
   {
     title: "Google AI Specialization",
+    issuer: "Google",
+    description: "",
     specialization: "/assets/projects/google ai.jpg",
     logo: "/assets/logos/google.svg",
     certificates: [
-      "/assets/projects/ai responsibly.jpg",
-      "/assets/projects/art of prompt.jpg",
-      "/assets/projects/google ai intro.jpg",
-      "/assets/projects/ai curve.jpg",
-      "/assets/projects/max productivity.jpg",
+      { title: "AI Responsibly", image: "/assets/projects/ai responsibly.jpg" },
+      { title: "Art of Prompt", image: "/assets/projects/art of prompt.jpg" },
+      { title: "Google AI Intro", image: "/assets/projects/google ai intro.jpg" },
+      { title: "AI Curve", image: "/assets/projects/ai curve.jpg" },
+      { title: "Max Productivity", image: "/assets/projects/max productivity.jpg" },
     ],
   },
   {
     title: "SOLIDWORKS 3D CAD",
+    issuer: "Dassault Systèmes",
+    description: "",
     specialization: "/assets/projects/so1.jpg",
     logo: "/assets/logos/soildworkslogo.svg",
     certificates: [
-      "/assets/projects/sketching.jpg",
-      "/assets/projects/so2.jpg",
-      "/assets/projects/so3.jpg",
-      "/assets/projects/so4.jpg",
-      "/assets/projects/so5.jpg",
+      { title: "Sketching", image: "/assets/projects/sketching.jpg" },
+      { title: "SO2", image: "/assets/projects/so2.jpg" },
+      { title: "SO3", image: "/assets/projects/so3.jpg" },
+      { title: "SO4", image: "/assets/projects/so4.jpg" },
+      { title: "SO5", image: "/assets/projects/so5.jpg" },
     ],
   },
   {
     title: "CATIA Specialization",
+    issuer: "Dassault Systèmes",
+    description: "",
     specialization: "/assets/projects/catia4.jpg",
     logo: "/assets/logos/catialogo.svg",
     certificates: [
-      "/assets/projects/catia2.jpg",
-      "/assets/projects/catia3.jpg",
-      "/assets/projects/catia1.jpg",
-      "/assets/projects/catia5.jpg",
-      "/assets/projects/catia6.jpg",
-      "/assets/projects/catia7.jpg",
-      "/assets/projects/catia8.jpg",
+      { title: "CATIA 2", image: "/assets/projects/catia2.jpg" },
+      { title: "CATIA 3", image: "/assets/projects/catia3.jpg" },
+      { title: "CATIA 1", image: "/assets/projects/catia1.jpg" },
+      { title: "CATIA 5", image: "/assets/projects/catia5.jpg" },
+      { title: "CATIA 6", image: "/assets/projects/catia6.jpg" },
+      { title: "CATIA 7", image: "/assets/projects/catia7.jpg" },
+      { title: "CATIA 8", image: "/assets/projects/catia8.jpg" },
     ],
   },
 ];
@@ -189,32 +196,46 @@ const CertificateFolder = ({ folder, onOpen, index, gsapReveal = false }) => {
       <button
         type="button"
         onClick={(event) => onOpen(folder, event.currentTarget)}
-        className="group flex min-h-40 w-full flex-col items-start justify-between rounded-2xl border border-white/10 bg-gradient-to-b from-storm/80 to-indigo/80 p-6 text-left shadow-[0_0_20px_rgba(0,0,0,0.35)] transition duration-300 hover:-translate-y-1 hover:border-sand/50 hover:shadow-[0_12px_30px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+        className="credential-card group"
         aria-haspopup="dialog"
       >
-        <div className="flex w-full items-start justify-between">
-          <img
-            src={folder.logo}
-            alt=""
-            aria-hidden="true"
-            className="h-10 w-12 object-contain transition-transform duration-300 group-hover:-translate-y-1"
-          />
-          <span className="text-sm text-neutral-400">
-            {folder.certificates.length + 1} certificates
+        <div className="credential-card__top">
+          <span className="credential-card__count">
+            {folder.certificates.length + 1} credentials
           </span>
         </div>
-        <span className="mt-6 text-lg font-semibold text-neutral-100">
-          {folder.title}
-        </span>
+        <div className="credential-card__identity">
+          <img
+            src={folder.logo}
+            alt={`${folder.issuer} logo`}
+            className="credential-card__logo"
+            loading="lazy"
+          />
+          <div className="credential-card__copy">
+            <p>{folder.issuer}</p>
+            <h3>{folder.title}</h3>
+          </div>
+        </div>
       </button>
     </FolderContainer>
   );
 };
 
 const CertificateModal = ({ folder, onClose, shouldReduceMotion }) => {
-  const [selectedIndex, setSelectedIndex] = useState(null);
+  const certificates = [
+    {
+      title: `${folder.title} — Specialization Certificate`,
+      image: folder.specialization,
+    },
+    ...folder.certificates,
+  ];
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isFullViewOpen, setIsFullViewOpen] = useState(false);
   const closeButtonRef = useRef(null);
+  const fullCloseButtonRef = useRef(null);
   const modalRef = useRef(null);
+  const thumbnailListRef = useRef(null);
+  const selectedCertificate = certificates[selectedIndex];
 
   useEffect(() => {
     closeButtonRef.current?.focus();
@@ -222,11 +243,32 @@ const CertificateModal = ({ folder, onClose, shouldReduceMotion }) => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        if (isFullViewOpen) {
+          setIsFullViewOpen(false);
+          return;
+        }
         onClose();
         return;
       }
 
+      if (event.key === "ArrowLeft" && certificates.length > 1 && !isFullViewOpen) {
+        event.preventDefault();
+        setSelectedIndex((current) => Math.max(0, current - 1));
+      } else if (
+        event.key === "ArrowRight" &&
+        certificates.length > 1 &&
+        !isFullViewOpen
+      ) {
+        event.preventDefault();
+        setSelectedIndex((current) => Math.min(certificates.length - 1, current + 1));
+      }
+
       if (event.key !== "Tab" || !modalRef.current) return;
+      if (isFullViewOpen) {
+        event.preventDefault();
+        fullCloseButtonRef.current?.focus();
+        return;
+      }
       const focusableElements = modalRef.current.querySelectorAll(
         'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
       );
@@ -248,11 +290,42 @@ const CertificateModal = ({ folder, onClose, shouldReduceMotion }) => {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [onClose]);
+  }, [certificates.length, isFullViewOpen, onClose]);
 
-  return (
+  useEffect(() => {
+    const selectedThumbnail = thumbnailListRef.current?.querySelector(
+      `[data-certificate-index="${selectedIndex}"]`
+    );
+    selectedThumbnail?.scrollIntoView({
+      behavior: shouldReduceMotion ? "auto" : "smooth",
+      block: "nearest",
+      inline: "center",
+    });
+  }, [selectedIndex, shouldReduceMotion]);
+
+  useEffect(() => {
+    if (isFullViewOpen) {
+      fullCloseButtonRef.current?.focus();
+    }
+  }, [isFullViewOpen]);
+
+  const selectCertificate = (index) => {
+    setSelectedIndex(index);
+  };
+
+  const goToPrevious = () => {
+    setSelectedIndex((current) => Math.max(0, current - 1));
+  };
+
+  const goToNext = () => {
+    setSelectedIndex((current) => Math.min(certificates.length - 1, current + 1));
+  };
+
+  const downloadName = selectedCertificate.image.split("/").pop();
+
+  return createPortal(
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-6"
+      className="certificate-viewer-backdrop"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -266,110 +339,172 @@ const CertificateModal = ({ folder, onClose, shouldReduceMotion }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="certificate-folder-title"
-        className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-midnight to-navy shadow-2xl"
+        className="certificate-viewer"
         initial={shouldReduceMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={shouldReduceMotion ? undefined : { opacity: 0, y: 10, scale: 0.99 }}
         transition={{ duration: shouldReduceMotion ? 0 : 0.28 }}
       >
-        <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4 sm:px-7">
-          <h3
-            id="certificate-folder-title"
-            className="pr-4 text-xl font-bold text-white sm:text-2xl"
-          >
-            {folder.title}
-          </h3>
+        <header className="certificate-viewer__header">
+          <div>
+            <p className="certificate-viewer__eyebrow">Digital credential</p>
+            <h3 id="certificate-folder-title">{folder.title}</h3>
+            <p className="certificate-viewer__issuer">
+              {folder.issuer} · {certificates.length} certificates
+            </p>
+          </div>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label={`Close ${folder.title}`}
-            className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/10 text-neutral-300 transition hover:border-white/30 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand"
+            className="certificate-viewer__close"
           >
-            <span aria-hidden="true" className="text-2xl leading-none">×</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
           </button>
         </header>
 
-        <div
-          data-lenis-prevent
-          className="grid min-h-0 flex-1 grid-cols-1 gap-5 overflow-y-auto p-4 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)]"
-        >
-          <section aria-label="Specialization certificate" className="min-w-0">
-            <h4 className="mb-3 text-base font-semibold text-neutral-100">
-              Specialization Certificate
-            </h4>
-            <div className="flex min-h-56 items-center justify-center rounded-xl border border-white/10 bg-black/25 p-2 sm:min-h-[25rem]">
-              <img
-                src={folder.specialization}
-                alt={`${folder.title} specialization certificate`}
-                className="max-h-[55vh] w-full rounded-lg object-contain"
-              />
-            </div>
-          </section>
+        <div data-lenis-prevent className="certificate-viewer__body">
+          <div className="certificate-viewer__stage">
+            {certificates.length > 1 && (
+              <button
+                type="button"
+                className="certificate-viewer__nav certificate-viewer__nav--previous"
+                onClick={goToPrevious}
+                disabled={selectedIndex === 0}
+                aria-label="Previous certificate"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m10 3-5 5 5 5" />
+                </svg>
+              </button>
+            )}
 
-          <section aria-label="Individual certificates" className="min-w-0">
-            <h4 className="mb-3 text-base font-semibold text-neutral-100">
-              Individual Certificates
-            </h4>
-            <div className="space-y-2">
-              {folder.certificates.map((src, index) => {
-                const isSelected = selectedIndex === index;
-                return (
-                  <div
-                    key={src}
-                    className="overflow-hidden rounded-xl border border-white/10 bg-black/20"
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={isSelected}
-                      aria-controls={`certificate-preview-${index}`}
-                      onClick={() =>
-                        setSelectedIndex(isSelected ? null : index)
-                      }
-                      className="flex min-h-12 w-full items-center gap-3 px-4 py-3 text-left text-neutral-200 transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sand"
-                    >
-                      <span className="text-lg text-sand" aria-hidden="true">
-                        →
-                      </span>
-                      <span className="flex-1">Certificate {index + 1}</span>
-                      <span className="text-sm text-neutral-500" aria-hidden="true">
-                        {isSelected ? "−" : "+"}
-                      </span>
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isSelected && (
-                        <motion.div
-                          id={`certificate-preview-${index}`}
-                          initial={
-                            shouldReduceMotion
-                              ? false
-                              : { opacity: 0, height: 0 }
-                          }
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={
-                            shouldReduceMotion
-                              ? undefined
-                              : { opacity: 0, height: 0 }
-                          }
-                          transition={{ duration: shouldReduceMotion ? 0 : 0.22 }}
-                          className="overflow-hidden border-t border-white/10 p-3"
-                        >
-                          <img
-                            src={src}
-                            alt={`${folder.title} certificate ${index + 1}`}
-                            className="max-h-[50vh] w-full rounded-lg object-contain"
-                          />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
+            <div className="certificate-viewer__image-shell">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={selectedCertificate.image}
+                  src={selectedCertificate.image}
+                  alt={`${selectedCertificate.title} certificate`}
+                  className="certificate-viewer__image"
+                  loading="eager"
+                  initial={shouldReduceMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+                />
+              </AnimatePresence>
             </div>
-          </section>
+
+            {certificates.length > 1 && (
+              <button
+                type="button"
+                className="certificate-viewer__nav certificate-viewer__nav--next"
+                onClick={goToNext}
+                disabled={selectedIndex === certificates.length - 1}
+                aria-label="Next certificate"
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m6 3 5 5-5 5" />
+                </svg>
+              </button>
+            )}
+          </div>
+
+          <div className="certificate-viewer__details">
+            <div>
+              <p className="certificate-viewer__detail-label">Selected certificate</p>
+              <h4>{selectedCertificate.title}</h4>
+              <p>{folder.issuer}</p>
+            </div>
+            <div className="certificate-viewer__actions">
+              <button
+                type="button"
+                className="certificate-viewer__full-button"
+                onClick={() => setIsFullViewOpen(true)}
+              >
+                View Full Certificate
+              </button>
+              <a
+                className="certificate-viewer__download"
+                href={selectedCertificate.image}
+                download={downloadName}
+                aria-label={`Download ${selectedCertificate.title}`}
+              >
+                Download
+              </a>
+            </div>
+          </div>
+
+          <div
+            ref={thumbnailListRef}
+            className="certificate-viewer__filmstrip"
+            role="tablist"
+            aria-label="Certificates"
+          >
+            {certificates.map((certificate, index) => (
+              <button
+                key={certificate.image}
+                type="button"
+                role="tab"
+                aria-selected={selectedIndex === index}
+                data-certificate-index={index}
+                className={`certificate-viewer__thumbnail ${
+                  selectedIndex === index ? "is-selected" : ""
+                }`}
+                onClick={() => selectCertificate(index)}
+              >
+                <span className="certificate-viewer__thumbnail-image">
+                  <img
+                    src={certificate.image}
+                    alt=""
+                    loading={index < 4 ? "eager" : "lazy"}
+                  />
+                </span>
+                <span className="certificate-viewer__thumbnail-title">
+                  {certificate.title}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
+
+        <AnimatePresence>
+          {isFullViewOpen && (
+            <motion.div
+              className="certificate-fullview"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Full certificate view"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
+            >
+              <button
+                ref={fullCloseButtonRef}
+                type="button"
+                className="certificate-fullview__close"
+                onClick={() => setIsFullViewOpen(false)}
+                aria-label="Close full certificate view"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              </button>
+              <img
+                src={selectedCertificate.image}
+                alt={`${selectedCertificate.title} full certificate`}
+                className="certificate-fullview__image"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 };
 
@@ -415,9 +550,12 @@ const Credentials = () => {
     if (!openFolder) return undefined;
 
     const previousOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
     };
   }, [openFolder]);
 
