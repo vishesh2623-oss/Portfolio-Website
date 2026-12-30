@@ -208,6 +208,66 @@ export const myProjects = [
     ],
   },
   {
+    id: 20,
+    title: "Screw Jack",
+    description: "Heavy lifting mechanical device",
+    subDescription: [
+      "Converts rotation into lift",
+      "Uses threaded lead screw",
+      "Self-locking under heavy loads"
+    ],
+    href: "https://sketchfab.com/3d-models/screw-jack-7c6d99b375a54ea4855dc475837d9570",
+    logo: "/assets/logos/soildworks.png",
+    image: "/assets/projects/scre.jpeg",
+    tags: [
+      {
+        id: 1,
+        name: "SolidWorks",
+        path: "/assets/logos/soildworks.png",
+      }
+    ],
+  },
+  {
+    id: 21,
+    title: "Connecting Rod",
+    description: "Engine motion transfer link",
+    subDescription: [
+      "Connects piston to crankshaft",
+      "Converts reciprocating to rotary",
+      "Withstands high combustion loads"
+    ],
+    href: "https://sketchfab.com/3d-models/connecting-rod-c518329bf16741ba8824a32350b23dac",
+    logo: "/assets/logos/soildworks.png",
+    image: "/assets/projects/conn.png",
+    tags: [
+      {
+        id: 1,
+        name: "SolidWorks",
+        path: "/assets/logos/soildworks.png",
+      }
+    ],
+  },
+  {
+    id: 22,
+    title: "Crosshead",
+    description: "Linear piston guide block",
+    subDescription: [
+      "Prevents piston rod bending",
+      "Slides along guide rails",
+      "Transfers axial thrust loads"
+    ],
+    href: "https://sketchfab.com/3d-models/crosshead-assembly-c13b119bb9fa481bacffb3f18e73d4d2",
+    logo: "/assets/logos/soildworks.png",
+    image: "/assets/projects/cros.png",
+    tags: [
+      {
+        id: 1,
+        name: "SolidWorks",
+        path: "/assets/logos/soildworks.png",
+      }
+    ],
+  },
+  {
     id: 5,
     title: "Francis Turbine Step Casing",
     description:
