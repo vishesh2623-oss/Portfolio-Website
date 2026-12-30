@@ -198,7 +198,7 @@ export const myProjects = [
     ],
     href: "https://sketchfab.com/3d-models/universal-joint-d0c400ba975140d2add951ceec3093a7",
     logo: "/assets/logos/soildworks.png",
-    image:"/assets/projects/univ.png",
+    image: "/assets/projects/univ.png?v=2",
     tags: [
       {
         id: 1,
