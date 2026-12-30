@@ -188,6 +188,26 @@ export const myProjects = [
     ],
   },
   {
+    id: 19,
+    title: "Universal Coupling",
+    description: "Designed functional CAD universal coupling for automotive applications.",
+    subDescription: [
+      "Features robust construction for high-stress applications.",
+      "Includes precise tolerances for smooth operation.",
+      "Mated inside SolidWorks CAD assembly.",
+    ],
+    href: "https://sketchfab.com/3d-models/universal-joint-d0c400ba975140d2add951ceec3093a7",
+    logo: "/assets/logos/soildworks.png",
+    image:"/assets/projects/univ.png",
+    tags: [
+      {
+        id: 1,
+        name: "SolidWorks",
+        path: "/assets/logos/soildworks.png",
+      }
+    ],
+  },
+  {
     id: 5,
     title: "Francis Turbine Step Casing",
     description:
