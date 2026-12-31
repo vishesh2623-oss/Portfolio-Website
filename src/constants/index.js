@@ -11,6 +11,7 @@ export const myProjects = [
     ],
     projectHref: "https://smart-water-quality-and-monitoring.vercel.app/",
     href: "https://sketchfab.com/3d-models/neerva-filter-ccb6bb1c3655424c97c157f9450b72f9",
+    modelUrl: "/models/cad/neerva-filter.glb",
     cadHref: "https://sketchfab.com/3d-models/neerva-filter-ccb6bb1c3655424c97c157f9450b72f9",
     logo: "/assets/logos/jallogo.svg",
     image: "/assets/projects/siha.png",
@@ -34,6 +35,7 @@ export const myProjects = [
     ],
     projectHref: "https://anvesha-sih.vercel.app/",
     href: "https://sketchfab.com/3d-models/anvesha-india-map-0a9c3b1206a9471f9fec7f298f5300a5",
+    modelUrl: "/models/cad/anvesha-india-map.glb",
     logo: "/assets/logos/jal2.svg",
     image: "/assets/projects/sihb.png",
     tags: [
@@ -75,6 +77,7 @@ export const myProjects = [
       "Modeled in SolidWorks environment.",
     ],
     href: "https://sketchfab.com/3d-models/jet-engine-assembly-3e0628f1f17547a9924544b724780ef8",
+    modelUrl: "/models/cad/jet-engine.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/logos/jet.jpeg",
     tags: [
@@ -95,6 +98,7 @@ export const myProjects = [
       "Modeled in SolidWorks environment.",
     ],
     href: "https://sketchfab.com/3d-models/helicopter-rotor-mechanism-28d8fe332c1945b1b139fba71a4e78de",
+    modelUrl: "/models/cad/helicopter-rotor-mechanism.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/projects/heli.png",
     tags: [
@@ -117,6 +121,7 @@ export const myProjects = [
       "Exported for web visualization using interactive 3D embeds."
     ],
     href: "https://sketchfab.com/models/fbd95c7cf51b488db89ce65d18d4b11f/embed",
+    modelUnavailable: true,
     logo: "/assets/logos/soildworks.png",
     image: "/assets/projects/engine.png",
     tags: [
@@ -137,6 +142,7 @@ export const myProjects = [
       "Mated inside SolidWorks CAD assembly",
     ],
     href: "https://sketchfab.com/3d-models/suspension-assembly-9fef8b47b5094027a5e1de5491ffc3df",
+    modelUrl: "/models/cad/car-suspension.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/logos/suspension.png",
     tags: [
@@ -157,6 +163,7 @@ export const myProjects = [
       "Mated inside SolidWorks CAD assembly.",
     ],
     href: "https://sketchfab.com/3d-models/knuckle-joint-assembly-422c30480f75466f99484991010c33f3",
+    modelUrl: "/models/cad/knuckle-joint.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/logos/knuckle.png",
     tags: [
@@ -177,6 +184,7 @@ export const myProjects = [
       "Mated inside SolidWorks CAD assembly.",
     ],
     href: "https://sketchfab.com/3d-models/flange-coupling-assembly-0d427074a72f47f5a5eb48bef87e830a",
+    modelUrl: "/models/cad/flange-coupling.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/projects/flange.png",
     tags: [
@@ -197,6 +205,7 @@ export const myProjects = [
       "Mated inside SolidWorks CAD assembly.",
     ],
     href: "https://sketchfab.com/3d-models/universal-joint-d0c400ba975140d2add951ceec3093a7",
+    modelUrl: "/models/cad/universal-coupling.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/projects/univ.png?v=2",
     tags: [
@@ -217,6 +226,7 @@ export const myProjects = [
       "Self-locking under heavy loads"
     ],
     href: "https://sketchfab.com/3d-models/screw-jack-7c6d99b375a54ea4855dc475837d9570",
+    modelUrl: "/models/cad/screw-jack.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/projects/scre.jpeg",
     tags: [
@@ -237,6 +247,7 @@ export const myProjects = [
       "Withstands high combustion loads"
     ],
     href: "https://sketchfab.com/3d-models/connecting-rod-c518329bf16741ba8824a32350b23dac",
+    modelUrl: "/models/cad/connecting-rod.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/projects/conn.png",
     tags: [
@@ -257,6 +268,7 @@ export const myProjects = [
       "Transfers axial thrust loads"
     ],
     href: "https://sketchfab.com/3d-models/crosshead-assembly-c13b119bb9fa481bacffb3f18e73d4d2",
+    modelUrl: "/models/cad/crosshead.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/projects/cros.png",
     tags: [
@@ -278,6 +290,7 @@ export const myProjects = [
       "Designed for educational and engineering visualization purposes."
     ],
     href: "https://sketchfab.com/3d-models/part1-1ff803a077f94370856809ba9f5bd8a4",
+    modelUrl: "/models/cad/francis-turbine-step-casing.glb",
     logo: "/assets/logos/soildworks.png",
     image: "/assets/projects/francis.png",
     tags: [
@@ -298,6 +311,7 @@ export const myProjects = [
       "Ideal for modern civil engineering and infrastructure solutions.",
     ],
     href: "https://sketchfab.com/3d-models/part3-e6748a6e7559489993a206a0583a454c?utm_medium=embed&utm_campaign=share-popup&utm_content=e6748a6e7559489993a206a0583a454c",
+    modelUrl: "/models/cad/concrete-cone.glb",
     logo: "/assets/logos/soildedge.svg",
     image: "/assets/projects/concrete.png",
     tags: [
@@ -319,6 +333,7 @@ export const myProjects = [
       "Manufactured using premium-grade materials and precision machining for long-lasting durability.",
     ],
     href: "https://sketchfab.com/3d-models/part4-46f7bcce7efb42f5bcabf34c1b5c573c?utm_medium=embed&utm_campaign=share-popup&utm_content=46f7bcce7efb42f5bcabf34c1b5c573c",
+    modelUrl: "/models/cad/clevis-bracket.glb",
     logo: "/assets/logos/soildedge.svg",
     image: "/assets/projects/clevisbracket.png",
     tags: [
@@ -340,6 +355,7 @@ export const myProjects = [
       "Rendered in a solid gray isometric view.",
     ],
     href: "https://sketchfab.com/3d-models/part5-1f2784ba3c7d4437a9637b6347d4f70a?utm_medium=embed&utm_campaign=share-popup&utm_content=1f2784ba3c7d4437a9637b6347d4f70a",
+    modelUrl: "/models/cad/v-block.glb",
     logo: "/assets/logos/soildedge.svg",
     image: "/assets/projects/v block.png",
     tags: [
@@ -361,6 +377,7 @@ export const myProjects = [
       "Rendered in a solid gray isometric view.",
     ],
     href: "https://sketchfab.com/3d-models/part6-37f90bafdd7143b0b183e4c9fa11df90?utm_medium=embed&utm_campaign=share-popup&utm_content=37f90bafdd7143b0b183e4c9fa11df90",
+    modelUrl: "/models/cad/combination-wrench.glb",
     logo: "/assets/logos/soildedge.svg",
     image: "/assets/projects/wrench.png",
     tags: [
@@ -382,6 +399,7 @@ export const myProjects = [
       "Rendered in a solid gray isometric view.",
     ],
     href: "https://sketchfab.com/3d-models/part7-e9dff48a42b84ce3b663e75d8096ef66?utm_medium=embed&utm_campaign=share-popup&utm_content=e9dff48a42b84ce3b663e75d8096ef66",
+    modelUrl: "/models/cad/slotted-mounting-bracket.glb",
     logo: "/assets/logos/soildedge.svg",
     image: "/assets/projects/slotted.png",
     tags: [
@@ -403,6 +421,7 @@ export const myProjects = [
       "Rendered in a solid gray isometric view with a recessed bottom profile.",
     ],
     href: "https://sketchfab.com/3d-models/part9-e757c810cda04a7689c69b47d65af52e?utm_medium=embed&utm_campaign=share-popup&utm_content=e757c810cda04a7689c69b47d65af52e",
+    modelUrl: "/models/cad/pillow-block.glb",
     logo: "/assets/logos/soildedge.svg",
     image: "/assets/projects/pillow.png",
     tags: [
@@ -424,6 +443,7 @@ export const myProjects = [
       "Includes side flanges with pre-drilled mounting holes for secure attachment.",
     ],
     href: "https://sketchfab.com/3d-models/part10-2d3d083498f844d6a505271a40cafd68?utm_medium=embed&utm_campaign=share-popup&utm_content=2d3d083498f844d6a505271a40cafd68",
+    modelUrl: "/models/cad/ribbed-support-bracket.glb",
     logo: "/assets/logos/soildedge.svg",
     image: "/assets/projects/ribbed.png",
     tags: [
@@ -445,6 +465,7 @@ export const myProjects = [
       "Rendered in a solid gray isometric view.",
     ],
     href: "https://sketchfab.com/3d-models/part12-80eb96c2c08b43589f3b88a746df687e?utm_medium=embed&utm_campaign=share-popup&utm_content=80eb96c2c08b43589f3b88a746df687e",
+    modelUrl: "/models/cad/bearing-cap.glb",
     logo: "/assets/logos/soildedge.svg",
     image: "/assets/projects/bearing.png",
     tags: [

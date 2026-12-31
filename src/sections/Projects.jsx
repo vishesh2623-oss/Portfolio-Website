@@ -1,11 +1,17 @@
 /* eslint-disable react/prop-types */
-import { useRef } from "react";
+import { lazy, Suspense, useCallback, useRef, useState } from "react";
 import Project from "../components/Project";
 import { myProjects } from "../constants";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { gsap, ScrollTrigger, useGSAP } from "../lib/gsap";
 import Reveal from "../components/Reveal";
 import ProjectDetailsModal from "../components/ProjectDetailsModal";
+import "../components/model-viewer/model-viewer.css";
+
+// Three.js and the viewer UI stay out of the initial bundle until a model opens.
+const ModelViewerModal = lazy(
+  () => import("../components/model-viewer/ModelViewerModal"),
+);
 
 const Projects = ({
   selectedProject,
@@ -15,6 +21,9 @@ const Projects = ({
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const projectsRef = useRef(null);
+  const pendingViewerRef = useRef(null);
+  const [viewerState, setViewerState] = useState({ project: null, session: 0 });
+  const { project: viewerProject, session: viewerSession } = viewerState;
   const featuredProjectIds = new Set(myProjects.slice(0, 3).map(({ id }) => id));
   const featuredProjects = myProjects.filter(({ id }) =>
     featuredProjectIds.has(id),
@@ -22,6 +31,40 @@ const Projects = ({
   const modelProjects = myProjects.filter(
     ({ id }) => !featuredProjectIds.has(id),
   );
+
+  // A session token remounts/re-arms the viewer if another project is opened
+  // mid-exit, including reopening the same model during its close animation.
+  const openViewer = useCallback((project) => {
+    pendingViewerRef.current = null;
+    setViewerState((previous) => ({
+      project,
+      session: previous.session + 1,
+    }));
+  }, []);
+
+  const closeViewer = useCallback(() => {
+    setViewerState((previous) => ({ ...previous, project: null }));
+  }, []);
+
+  const openViewerFromDetails = useCallback(
+    (project) => {
+      pendingViewerRef.current = project;
+      onBackToProjects();
+    },
+    [onBackToProjects],
+  );
+
+  const handleProjectModalExit = useCallback(() => {
+    onProjectModalExit();
+    const pendingProject = pendingViewerRef.current;
+    pendingViewerRef.current = null;
+    if (pendingProject) {
+      setViewerState((previous) => ({
+        project: pendingProject,
+        session: previous.session + 1,
+      }));
+    }
+  }, [onProjectModalExit]);
 
   useGSAP((_, contextSafe) => {
     if (shouldReduceMotion) return;
@@ -71,6 +114,7 @@ const Projects = ({
                 key={project.id}
                 project={project}
                 onSelect={(trigger) => onSelectProject(project, trigger)}
+                onViewModel={openViewer}
                 shouldReduceMotion={shouldReduceMotion}
               />
             ))}
@@ -92,6 +136,7 @@ const Projects = ({
                   key={project.id}
                   project={project}
                   onSelect={(trigger) => onSelectProject(project, trigger)}
+                  onViewModel={openViewer}
                   shouldReduceMotion={shouldReduceMotion}
                 />
               ))}
@@ -99,13 +144,25 @@ const Projects = ({
           </div>
         </>
       )}
-      <AnimatePresence onExitComplete={onProjectModalExit}>
+      <AnimatePresence onExitComplete={handleProjectModalExit}>
         {selectedProject && (
           <ProjectDetailsModal
             key={selectedProject.id}
             project={selectedProject}
             onClose={onBackToProjects}
+            onViewModel={openViewerFromDetails}
           />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {viewerProject && (
+          <Suspense key={viewerProject.id} fallback={null}>
+            <ModelViewerModal
+              key={viewerSession}
+              project={viewerProject}
+              onClose={closeViewer}
+            />
+          </Suspense>
         )}
       </AnimatePresence>
     </section>

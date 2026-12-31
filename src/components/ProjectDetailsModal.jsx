@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
+import { acquireScrollLock } from "../lib/scrollLock";
+import { CubeIcon } from "./model-viewer/icons";
 
 const isExternalModelUrl = (value) => {
   if (!value) return false;
@@ -14,7 +16,7 @@ const isExternalModelUrl = (value) => {
   }
 };
 
-const ProjectDetailsModal = ({ project, onClose }) => {
+const ProjectDetailsModal = ({ project, onClose, onViewModel }) => {
   const shouldReduceMotion = useReducedMotion();
   const lenis = useLenis();
   const closeButtonRef = useRef(null);
@@ -36,7 +38,8 @@ const ProjectDetailsModal = ({ project, onClose }) => {
     logo,
     projectHref,
     href,
-    cadHref,
+    modelUrl,
+    modelUnavailable,
   } = project;
   const technologies = tags.filter(
     (tag, index) =>
@@ -48,22 +51,20 @@ const ProjectDetailsModal = ({ project, onClose }) => {
   );
   const logoTags = technologies.filter((tag) => tag.path);
   const fallbackLogo = logo && logoTags.length === 0;
+  const canViewModel = Boolean(modelUrl || modelUnavailable);
   const actions = [
     projectHref && {
       href: projectHref,
       label: "View Project",
     },
-    href && isExternalModelUrl(href) && { href, label: "View 3D CAD" },
-    href && !isExternalModelUrl(href) && !projectHref && { href, label: "View Project" },
-    cadHref && cadHref !== href && { href: cadHref, label: "View 3D CAD" },
+    href && !isExternalModelUrl(href) && !projectHref && {
+      href,
+      label: "View Project",
+    },
   ].filter(Boolean);
 
   useEffect(() => {
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    lenis?.stop();
+    const releaseScrollLock = acquireScrollLock(lenis);
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event) => {
@@ -99,9 +100,7 @@ const ProjectDetailsModal = ({ project, onClose }) => {
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousBodyOverflow;
-      document.documentElement.style.overflow = previousHtmlOverflow;
-      lenis?.start();
+      releaseScrollLock();
     };
   }, [lenis, requestClose]);
 
@@ -195,7 +194,7 @@ const ProjectDetailsModal = ({ project, onClose }) => {
               </div>
             )}
 
-            {actions.length > 0 && (
+            {(actions.length > 0 || canViewModel) && (
               <div className="project-modal__actions">
                 {actions.map((action) => (
                   <a
@@ -211,6 +210,16 @@ const ProjectDetailsModal = ({ project, onClose }) => {
                     </svg>
                   </a>
                 ))}
+                {canViewModel && (
+                  <button
+                    type="button"
+                    className="project-modal__action project-modal__action--model"
+                    onClick={() => onViewModel?.(project)}
+                  >
+                    <CubeIcon />
+                    View 3D Model
+                  </button>
+                )}
               </div>
             )}
           </div>

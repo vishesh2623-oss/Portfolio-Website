@@ -1,8 +1,20 @@
 /* eslint-disable react/prop-types */
 import { motion } from "motion/react";
+import { CubeIcon } from "./model-viewer/icons";
 
-const Project = ({ project, onSelect, shouldReduceMotion }) => {
-  const { title, description, image, tags = [], projectHref, href } = project;
+const Project = ({ project, onSelect, onViewModel, shouldReduceMotion }) => {
+  const {
+    title,
+    description,
+    image,
+    tags = [],
+    projectHref,
+    href,
+    modelUrl,
+    modelUnavailable,
+  } = project;
+  const trimmedTitle = title.trim();
+  const canViewModel = Boolean(modelUrl || modelUnavailable);
   const liveProjectHref =
     projectHref ||
     (!href?.includes("sketchfab.com") ? href : null);
@@ -27,11 +39,11 @@ const Project = ({ project, onSelect, shouldReduceMotion }) => {
         type="button"
         className="project-card__preview"
         onClick={(event) => onSelect(event.currentTarget)}
-        aria-label={`View project details for ${title.trim()}`}
+        aria-label={`View project details for ${trimmedTitle}`}
       >
         <img
           src={image}
-          alt={`${title.trim()} engineering project`}
+          alt={`${trimmedTitle} engineering project`}
           loading="lazy"
           decoding="async"
         />
@@ -45,8 +57,28 @@ const Project = ({ project, onSelect, shouldReduceMotion }) => {
             <span key={tag.id}>{tag.name}</span>
           ))}
         </div>
-        <h3>{title.trim()}</h3>
+        <h3>{trimmedTitle}</h3>
         <p>{description}</p>
+        {canViewModel && (
+          <button
+            type="button"
+            className="project-card__model-button"
+            onClick={() => onViewModel?.(project)}
+            aria-label={
+              modelUnavailable
+                ? `Open 3D viewer for ${trimmedTitle} (model currently unavailable)`
+                : `Open interactive 3D model for ${trimmedTitle}`
+            }
+          >
+            <CubeIcon />
+            <span>View 3D Model</span>
+            {modelUnavailable && (
+              <span className="project-card__model-tag" aria-hidden="true">
+                Soon
+              </span>
+            )}
+          </button>
+        )}
         <div className="project-card__actions">
           <button
             type="button"
